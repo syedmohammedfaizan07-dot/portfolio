@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Syed Mohammed Faizan | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: auto;
+            flex-wrap: wrap;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #111;
+            text-align: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 8px 15px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #00bcd4;
+            border-bottom: 2px solid #00bcd4;
+        }
+
+        /* SECTIONS */
+        .section {
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .section h2 {
+            border-bottom: 2px solid #2c5364;
+            padding-bottom: 10px;
+        }
+
+        ul {
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #111;
+            color: white;
+        }
+
+        /* ANIMATION */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-img {
+                margin-top: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <div>
+            <h1>Syed Mohammed Faizan</h1>
+            <p>B.Tech Student | Computer Science Engineering</p>
+            <p>Passionate about Web Development & Software Development</p>
+        </div>
+
+    
+        
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxeS0y2ePMzbSBOH-p8WOUc0raf1NSjBGyyw&s" 
+                 alt="Syed Mohammed Faizan" 
+                 class="profile-img">
+        </a>
+
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+        I am a motivated Computer Science student with strong interest in 
+        programming, web development, and problem solving. I enjoy building 
+        responsive websites and continuously learning new technologies 
+        to improve my skills.
+    </p>
+</section>
+<section id="education" class="section">
+    <h2>Education</h2>
+    <ul>
+        <li>
+            <strong>B.Tech – Computer Science Engineering</strong><br>
+            KL University (2025 – 2029)
+        </li>
+        <li>
+            <strong>Intermediate – MPC</strong><br>
+            Sri chaitanya junior College (2023 – 2024)
+        </li>
+        <li>
+            <strong>CBSE – 10th Standard</strong><br>
+            Academic Heights Public school (2015 – 2022)
+        </li>
+    </ul>
+</section>
+
+<section id="skills" class="section">
+    <h2>Technical Skills</h2>
+    <ul>
+        <li><strong>Programming:</strong> Java, Python, C, C++</li>
+        <li><strong>Web Technologies:</strong> HTML, CSS, JavaScript</li>
+        <li><strong>Tools:</strong> VS Code, Git</li>
+    </ul>
+</section>
+
+<section id="projects" class="section">
+    <h2>Projects</h2>
+    <ul>
+        <li>Cloud Connected Concrete Strength Analyzer – Patent 2026</li>
+        <li>Automated Software Refactoring Prediction using Deep Learning – Patent 2025</li>
+        <li>Personal Portfolio Website</li>
+        <li>Toss Game Web Application</li>
+    </ul>
+</section>
+
+<section id="contact" class="section">
+    <h2>Contact</h2>
+    <p>Email: faizan.syed@gmail.com</p>
+    <p>Phone: +91 XXXXXXXXXX</p>
+    <p>Location: Hyderabad, India</p>
+</section>
+
+<footer>
+    <p>© 2026 Syed Mohammed Faizan | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

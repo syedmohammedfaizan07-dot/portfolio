@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Remix Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <title>Syed Mohammed Faizan | Portfolio</title>
+
+  <style>
+    body{
+      font-family: "Unbounded", sans-serif;
+      background: linear-gradient(135deg, #0a0f1f, #11182e, #e4e6ee);
+      background-size: 300% 300%;
+      animation: gradientBG 10s ease infinite;
+      color: #f5f5f5;
+      scroll-behavior: smooth;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    section {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    /* Navbar */
+    .navbar {
+      backdrop-filter: blur(15px);
+      background: rgba(195, 196, 199, 0.7) !important;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .navbar .nav-link {
+      transition: 0.3s;
+    }
+
+    .navbar .nav-link:hover {
+      color: #00f5d4 !important;
+      text-shadow: 0 0 10px #00f5d4;
+    }
+
+    /* Hero */
+    #home {
+      min-height: 90vh;
+    }
+
+    #home h1 {
+      background: linear-gradient(90deg, #00f5d4, #c257ec);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Buttons */
+    .btn-info {
+      background: linear-gradient(90deg, #043730, #00bbf9);
+      border: none;
+      color: #000;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-info:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 25px rgba(0, 255, 212, 0.6);
+    }
+
+    .btn-outline-info {
+      border: 2px solid #00f5d4;
+      color: #00f5d4;
+      transition: 0.3s;
+    }
+
+    .btn-outline-info:hover {
+      background: #00f5d4;
+      color: #000;
+      box-shadow: 0 5px 20px rgba(0,255,212,0.5);
+    }
+
+    /* Profile Image */
+    #home img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #00f5d4;
+      box-shadow: 0 0 50px rgba(0, 255, 212, 0.6);
+      transition: 0.4s;
+    }
+
+    #home img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Cards - FIXED HOVER ISSUE */
+.card {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 255, 212, 0.2);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0, 255, 212, 0.4);
+}
+
+/* Section Titles */
+h2::after {
+  content: "";
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #00f5d4, #00bbf9);
+  display: block;
+  margin: 10px auto;
+  border-radius: 2px;
+}
+
+/* Contact Form */
+input, textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+input:focus, textarea:focus {
+  border-color: #00f5d4 !important; /* Fixed syntax error */
+  box-shadow: 0 0 15px rgba(0, 255, 212, 0.5) !important;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(90deg, #0a0f1f, #141a2e);
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+footer h5 {
+  background: linear-gradient(90deg, #00f5d4, #00bbf9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Special Project Card Effects - FIXED */
+.project-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, 
+    transparent, 
+    rgba(0,255,212,0.15), 
+    transparent
+  );
+  top: 0;
+  left: -100%;
+  transition: left 0.6s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  left: 100%;
+}
+
+.project-btn {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* CodeChef Card - Proper sizing */
+.codechef-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.codechef-card h5 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.codechef-card ul {
+  flex-grow: 1;
+  margin-bottom: 1rem;
+}
+
+.codechef-card .btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Project Grid - Consistent sizing */
+#projects .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#projects .col-md-3 {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-info" href="#">Syed Mohammed Faizan</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section class="container-fluid d-flex align-items-center position-relative" id="home" style="min-height:100vh; overflow:hidden;">
+
+  <!-- Background Glow -->
+  <div style="
+      position:absolute;
+      width:500px;
+      height:500px;
+      background: radial-gradient(circle, rgba(0,245,212,0.4) 0%, transparent 70%);
+      top:-100px;
+      right:-100px;
+      filter: blur(80px);
+      z-index:0;">
+  </div>
+
+  <div class="container position-relative" style="z-index:2;">
+    <div class="row align-items-center">
+
+      <!-- LEFT CONTENT -->
+      <div class="col-lg-6 text-center text-lg-start">
+
+        <p class="text-info fw-semibold mb-2">👋 Hello, I'm</p>
+
+        <h1 class="display-3 fw-bold mb-3">
+          Syed Mohammed Faizan
+        </h1>
+
+        <h4 class="text-secondary mb-4">
+          Frontend Developer & UI Designer
+        </h4>
+
+        <p class="text-secondary" style="max-width:500px;">
+          I build modern, responsive and visually stunning websites 
+          using clean code and creative design principles.
+        </p>
+
+      
+
+
+
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div class="col-lg-6 text-center mt-5 mt-lg-0">
+
+        <div style="
+            display:inline-block;
+            padding:15px;
+            border-radius:50%;
+            background: linear-gradient(135deg, #00f5d4, #00bbf9);
+            box-shadow: 0 0 60px rgba(0,245,212,0.6);
+        ">
+          <img src="profile.jpeg" 
+               alt="Profile Image" 
+               style="
+                 width:350px;
+                 height:350px;
+                 object-fit:cover;
+                 border-radius:50%;
+                 border:6px solid #0f1117;
+               ">
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="container py-5 text-center" id="about">
+  <h2 class="text-info mb-4">About Me</h2>
+  <p class="text-secondary mx-auto" style="max-width:700px;">
+    I am a passionate web developer focused on building responsive,
+    interactive and user-friendly web applications.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section class="container py-5" id="skills">
+  <h2 class="text-center text-info mb-5">My Skills</h2>
+
+  <div class="row g-4">
+
+    <!-- Programming -->
+    <div class="col-md-4">
+      <div class="card text-light p-4 h-100 text-center">
+        <i class="ri-code-s-slash-line fs-1 text-info mb-3"></i>
+        <h5 class="mb-3">Programming</h5>
+        <p class="text-secondary mb-0">
+          Java <br>
+          Python <br>
+          C <br>
+          C++
+        </p>
+      </div>
+    </div>
+
+    <!-- Web Technologies -->
+    <div class="col-md-4">
+      <div class="card text-light p-4 h-100 text-center">
+        <i class="ri-global-line fs-1 text-info mb-3"></i>
+        <h5 class="mb-3">Web Technologies</h5>
+        <p class="text-secondary mb-0">
+          HTML <br>
+          CSS <br>
+          JavaScript <br>
+          Bootstrap
+        </p>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div class="col-md-4">
+      <div class="card text-light p-4 h-100 text-center">
+        <i class="ri-tools-line fs-1 text-info mb-3"></i>
+        <h5 class="mb-3">Tools</h5>
+        <p class="text-secondary mb-0">
+          VS Code <br>
+          Git <br>
+          GitHub <br>
+          Figma
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="container py-5" id="projects">
+  <h2 class="text-center text-info mb-5">Projects</h2>
+
+  <div class="row g-4">
+
+    <!-- Online Courses -->
+<div class="col-md-3">
+  <div class="card text-light p-4 h-100">
+    <h5 class="mb-3">Online Courses Website</h5>
+    <p class="text-secondary">
+      Designed and developed a responsive online learning platform UI.
+    </p>
+    <ul class="text-secondary ps-3">
+      <li>Course Listings Page</li>
+      <li>Responsive Design</li>
+      <li>Bootstrap Layout</li>
+    </ul>
+    <a href="Onlineproject.html" class="btn btn-outline-info btn-sm mt-3">
+      View Project
+    </a>
+  </div>
+</div>
+
+    <!-- HTML & CSS -->
+<div class="col-md-3">
+  <div class="card text-light p-4 h-100 project-card">
+    <h5 class="mb-3">HTML & CSS</h5>
+    <p class="text-secondary">
+      Designed responsive and modern web layouts using HTML5 and CSS3.
+    </p>
+    <ul class="text-secondary ps-3">
+      <li>Landing Pages</li>
+      <li>Flexbox & Grid</li>
+      <li>Responsive Design</li>
+    </ul>
+
+    <a href="html-projects.html" 
+       class="btn btn-outline-info btn-sm mt-3 w-100 project-btn">
+       View Project
+    </a>
+  </div>
+</div>
+
+    <!-- JavaScript -->
+<div class="col-md-3">
+  <div class="card text-light p-4 h-100 project-card">
+    <h5 class="mb-3">JavaScript</h5>
+    <p class="text-secondary">
+      Built dynamic and interactive web applications using JavaScript.
+    </p>
+    <ul class="text-secondary ps-3">
+      <li>DOM Manipulation</li>
+      <li>Event Handling</li>
+      <li>Task Management App</li>
+    </ul>
+
+    <a href="javascript.html" 
+       class="btn btn-outline-info btn-sm mt-3 w-100 project-btn">
+       View Project
+    </a>
+  </div>
+</div>
+
+<!-- CODECHEF -->
+    <div class="col-md-3">
+      <div class="card text-light p-4 h-100 codechef-card project-card">
+        <h5 class="mb-3">CodeChef</h5>
+        <p class="text-secondary mb-3">
+          Active problem solver practicing DSA and contest participation.
+        </p>
+        <ul class="text-secondary ps-3 mb-3">
+          <li>Strong DSA foundation</li>
+          <li>Regular contests</li>
+          <li>Problem-solving skills</li>
+        </ul>
+        <a href="https://www.codechef.com/users/faizan_cse_071"
+           class="btn btn-outline-info mt-auto w-100 project-btn">
+           View Project 
+        </a>
+      </div>
+    </div>
+
+    <!-- GitHub -->
+    <div class="col-md-3">
+      <div class="card text-light p-4 h-100">
+        <h5 class="mb-3">GitHub</h5>
+        <p class="text-secondary">
+          Managed projects using Git & GitHub version control.
+        </p>
+        <ul class="text-secondary ps-3">
+          <li>Repository Management</li>
+          <li>Version Control</li>
+          <li>Project Hosting</li>
+        </ul>
+        <a href="https://github.com/syedmohammedfaizan07-dot" target="_blank" 
+           class="btn btn-outline-info mt-auto w-100 project-btn">
+          View Project
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="container py-5" id="contact">
+  <h2 class="text-center text-info mb-5">Contact Me</h2>
+
+  <div class="row justify-content-center align-items-center g-5">
+
+    <!-- Contact Info -->
+    <div class="col-md-5">
+      <div class="p-4 rounded-4" style="
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(0,255,212,0.2);
+        box-shadow: 0 10px 30px rgba(0,255,212,0.2);
+      ">
+        <h4 class="mb-4 text-info">Let's Connect 🚀</h4>
+
+        <p class="text-secondary">
+          Feel free to reach out for collaborations, internships, 
+          freelance projects, or just a friendly conversation.
+        </p>
+
+        <div class="mt-4">
+          <p><i class="ri-mail-line text-info me-2"></i> faizan@example.com</p>
+          <p><i class="ri-map-pin-line text-info me-2"></i> Hyderabad, India</p>
+          <p><i class="ri-phone-line text-info me-2"></i> +91 XXXXX XXXXX</p>
+        </div>
+
+        <div class="mt-4 fs-4">
+          <a href="https://www.linkedin.com/" class="text-light me-3">
+            <i class="ri-linkedin-fill"></i>
+          </a>
+          <a href="https://github.com/" class="text-light me-3">
+            <i class="ri-github-fill"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="col-md-6">
+      <div class="p-4 rounded-4" style="
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255,255,255,0.1);
+      ">
+
+        <form>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <input type="text" class="form-control" placeholder="Your Name">
+            </div>
+            <div class="col-md-6 mb-3">
+              <input type="email" class="form-control" placeholder="Your Email">
+            </div>
+          </div>
+
+          <textarea class="form-control mb-3" rows="5" placeholder="Your Message"></textarea>
+
+          <button class="btn btn-info w-100 py-2">
+            Send Message
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center text-light py-4">
+  <h5>Syed Mohammed Faizan</h5>
+  <p class="mb-0">© 2026 All Rights Reserved</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

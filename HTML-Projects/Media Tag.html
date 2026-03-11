@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Geetha Online</title> <!-- Fixed title -->
+    <style>
+        body{
+            font-family: Arial, sans-serif; /* Added fallback */
+            background-color: rgb(71, 181, 255);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1{
+            text-align: center;
+            color: yellow;
+        }
+
+        section{
+            background-color: rgb(140, 175, 240);
+            padding: 20px; /* Increased padding */
+            max-width: 700px;
+            margin: 30px auto; /* Reduced margin */
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); /* Better shadow */
+            border-radius: 10px; /* Added rounded corners */
+        }
+
+        /* Responsive image */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Video responsive */
+        video, iframe {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Learn Geetha Online</h1> <!-- Fixed capitalization -->
+
+    <!-- Section 1: Sri Krishna -->
+    <section>
+        <h2>Sri Krishna</h2>
+        <figure>
+            <img src="image(2).png" alt="Sri Krishna" width="500"> <!-- Removed px -->
+            <figcaption>Sri Krishna</figcaption> <!-- Fixed capitalization -->
+        </figure>
+    </section>
+
+    <!-- Section 2: Audio -->
+    <section>
+        <h2>Audio Section</h2>
+        <audio controls> <!-- Removed invalid src -->
+            <source src="geetha.mp3" type="audio/mpeg">
+            <source src="geetha.ogg" type="audio/ogg">
+            Your browser does not support the audio element.
+        </audio>
+        <p><small>Note: Replace with actual audio file (MP3/OGG)</small></p>
+    </section>
+
+    <!-- Section 3: Video -->
+    <section>
+        <h2>Krishna Dance Video</h2>
+        <video controls width="600"> <!-- Added fallback text -->
+            <source src="krishnadance.mp4" type="video/mp4">
+            Your browser does not support the video element.
+        </video>
+    </section>
+
+    <!-- Section 4: PDF -->
+    <section>
+        <h2>Geetha PDF</h2>
+        <object data="sample.pdf" type="application/pdf" width="100%" height="600">
+            <p><a href="sample.pdf">Download PDF</a> (if embed not supported)</p>
+        </object>
+    </section>
+
+    <!-- Section 5: YouTube -->
+    <section>
+        <h2>YouTube Video</h2>
+        <iframe width="560" height="315" 
+                src="https://www.youtube.com/embed/gzUu-FJ7s-Y?si=s7vgzdhtDoC5bkAF" 
+                title="Bhagavad Gita Video" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" 
+                allowfullscreen>
+        </iframe>
+    </section>
+</body>
+</html>

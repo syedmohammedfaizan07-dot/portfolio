@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Content</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 8px 12px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>Dynamic List Creation</h2>
+
+<button onclick="addItem()">Add Item</button>
+<ul id="list"></ul>
+
+<script>
+
+let count = 1;
+
+function addItem() {
+    let li = document.createElement("li");
+    li.textContent = "Item " + count++;
+    document.getElementById("list").appendChild(li);
+}
+
+</script>
+
+</body>
+</html>

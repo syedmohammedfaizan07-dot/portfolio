@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0px;
+            background: linear-gradient(to top, green , lightyellow);
+            text-align: center;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 35px;
+            height: 100vh;
+            font-weight: bold;
+        }
+        button{
+            border-radius: 10px;
+            height: 25px;
+            width: 70px;
+            background-color: lightgreen;
+            transition: all 0.3s ease;
+        }
+        button:hover{
+            transform: translate3d(5px,5px);
+            box-shadow: 2px 2px 4px gray;
+            background-color: skyblue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Age Predictor</h1>
+    <label>Guess Age</label>
+    <br>
+    <input id="age" type="number" placeholder="Enter Age">
+    <button id="check" onclick="check()">Check</button>
+    <p id="random"></p>
+    <p id="result"></p>
+    <script>
+        const ageS = document.getElementById("age");
+        const result = document.getElementById("result");
+        const randS = document.getElementById("random")
+        function check(){
+            let age = Number(ageS.value);
+            let rand = Math.ceil(Math.random()*100);
+            randS.textContent = rand;
+            if(age > rand){
+                result.textContent = "guess is greater";
+            }
+            else if(age < rand){
+                result.textContent = "guess is lesser";
+            }else{
+                result.textContent = "correct guess"
+            }
+        }
+    </script>
+</body>
+</html>

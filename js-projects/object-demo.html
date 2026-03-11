@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Object Demo</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 8px 12px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>JavaScript Object Demo</h2>
+
+<p id="output"></p>
+<button onclick="showStudent()">Show Student Details</button>
+
+<script>
+
+const student = {
+    name: "Syed Mohammed Faizan",
+    age: 19,
+    course: "B.Tech CSE",
+    university: "KL University",
+    greet: function() {
+        return "Hello, I am " + this.name;
+    }
+};
+
+function showStudent() {
+    document.getElementById("output").innerHTML =
+        "Name: " + student.name + "<br>" +
+        "Age: " + student.age + "<br>" +
+        "Course: " + student.course + "<br>" +
+        "University: " + student.university + "<br><br>" +
+        student.greet();
+}
+
+</script>
+
+</body>
+</html>

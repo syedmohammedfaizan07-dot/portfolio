@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array Operations</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 8px 12px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>Array Operations Demo</h2>
+
+<p id="output"></p>
+<button onclick="modifyArray()">Modify Array</button>
+
+<script>
+
+let fruits = ["Apple", "Banana", "Mango"];
+
+function displayArray() {
+    document.getElementById("output").innerHTML =
+        "Fruits: " + fruits.join(", ");
+}
+
+function modifyArray() {
+    fruits.push("Orange");  
+    fruits.pop();           
+    displayArray();
+}
+
+displayArray();
+
+</script>
+
+</body>
+</html>
